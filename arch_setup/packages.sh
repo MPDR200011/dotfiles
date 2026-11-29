@@ -28,7 +28,7 @@ sudo pacman -S \
     bluetui \
     ansible \
     reflector \
-    hyprlock \
+    swaylock \
     unzip \
     base-devel \
     git \
@@ -46,6 +46,12 @@ sudo pacman -S \
     font-manager \
     kwallet \
     kwalletmanager \
+    dolphin \
+    kde-cli-tools \
+    gwenview \
+    ffmpegthumbs \
+    vlc-plugins-all \
+    keyd
 
 # Tools to manage fans
 sudo pacman -S \
