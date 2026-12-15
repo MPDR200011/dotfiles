@@ -65,7 +65,6 @@ systemctl --user enable --now hyprpolkitagent.service
 # link configs
 ln -s $DOTFILES_DIR/home/.config/nvim $HOME/.config/nvim
 ln -s $DOTFILES_DIR/home/.config/fish $HOME/.config/fish
-ln -s $DOTFILES_DIR/home/.config/omf $HOME/.config/omf
 ln -s $DOTFILES_DIR/home/.config/ghostty $HOME/.config/ghostty
 ln -s $DOTFILES_DIR/home/.config/hypr $HOME/.config/hypr
 ln -s $DOTFILES_DIR/home/.config/fontconfig $HOME/.config/fontconfig
@@ -83,7 +82,6 @@ sudo pacman -S fzf
 INSTALL_SCRIPTS=$DOTFILES_DIR/arch_setup
 
 $INSTALL_SCRIPTS/install_yay.sh
-$INSTALL_SCRIPTS/install_omf.sh
 $INSTALL_SCRIPTS/setup_scripts.sh
 $INSTALL_SCRIPTS/setup_hyprland.sh
 
