@@ -52,7 +52,8 @@ sudo pacman -S \
     ffmpegthumbs \
     vlc-plugins-all \
     keyd \
-    tailscale 
+    tailscale \
+    jujutsu
 
 # Tools to manage fans
 sudo pacman -S \
@@ -66,6 +67,7 @@ systemctl --user enable --now hyprpolkitagent.service
 # link configs
 ln -s $DOTFILES_DIR/home/.config/nvim $HOME/.config/nvim
 ln -s $DOTFILES_DIR/home/.config/fish $HOME/.config/fish
+ln -s $DOTFILES_DIR/home/.config/jj $HOME/.config/jj
 ln -s $DOTFILES_DIR/home/.config/ghostty $HOME/.config/ghostty
 ln -s $DOTFILES_DIR/home/.config/hypr $HOME/.config/hypr
 ln -s $DOTFILES_DIR/home/.config/fontconfig $HOME/.config/fontconfig
