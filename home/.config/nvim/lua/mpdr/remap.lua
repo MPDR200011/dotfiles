@@ -42,9 +42,5 @@ vim.keymap.set('n', 'Y', 'y$')
 
 vim.keymap.set("i", "<C-c>", "<Esc>")
 
--- Easy normal mode shortcuts
-vim.keymap.set('i', 'jj', '<esc>')
-vim.keymap.set('t', 'JJ', '<C-\\><C-n>')
-
 vim.keymap.set("n", "<leader>r", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
