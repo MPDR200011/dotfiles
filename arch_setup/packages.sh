@@ -51,7 +51,8 @@ sudo pacman -S \
     gwenview \
     ffmpegthumbs \
     vlc-plugins-all \
-    keyd
+    keyd \
+    tailscale 
 
 # Tools to manage fans
 sudo pacman -S \
