@@ -113,5 +113,29 @@ function fish_prompt --description 'Write out the prompt'
   end
 
   echo -s "$__fish_prompt_user" "$USER" @ "$__fish_prompt_host" "$__fish_prompt_hostname" "$__fish_prompt_normal" ' ' "$__fish_prompt_cwd" (prompt_pwd)
-  echo -s (__fish_git_prompt) "$__fish_prompt_normal" "$delim" ' '
+  set -l vcs_prompt (__fish_jj_prompt)
+  or set vcs_prompt (__fish_git_prompt)
+  echo -s $vcs_prompt "$__fish_prompt_normal" "$delim" ' '
+end
+
+# Prints " (<change-id> <bookmarks> <markers>)" when inside a jj repo, fails otherwise.
+# --ignore-working-copy skips the snapshot, so the dirty marker reflects the last jj command.
+function __fish_jj_prompt --description 'Write out the jj prompt'
+  set -l dir $PWD
+  while not test -d $dir/.jj
+    test "$dir" = /; and return 1
+    set dir (path dirname $dir)
+  end
+
+  set -l info (jj log -r @ --no-graph --ignore-working-copy --color never -T '
+    separate(" ",
+      change_id.shortest(),
+      bookmarks.join(" "),
+      if(conflict, "conflict"),
+      if(!empty, "*"),
+      if(!description, "∅"),
+    )' 2>/dev/null)
+  or return 1
+
+  echo -s (set_color $__fish_git_prompt_color) " ($info)" (set_color normal)
 end
