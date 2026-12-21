@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+
+import sys
+from pathlib import Path
+
+PATHS_FILE = Path.home() / ".tmux-sessionizer"
+
+
+def main():
+    cwd = Path.cwd()
+    home = Path.home()
+    entry = f"~/{cwd.relative_to(home)}" if cwd.is_relative_to(home) else str(cwd)
+
+    try:
+        text = PATHS_FILE.read_text()
+    except FileNotFoundError:
+        text = ""
+
+    for line in text.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line and Path(line).expanduser() == cwd:
+            print(f"{entry} is already in {PATHS_FILE}")
+            return 0
+
+    with PATHS_FILE.open("a") as f:
+        if text and not text.endswith("\n"):
+            f.write("\n")
+        f.write(f"{entry}\n")
+    print(f"Added {entry} to {PATHS_FILE}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
