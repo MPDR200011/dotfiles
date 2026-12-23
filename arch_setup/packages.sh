@@ -53,7 +53,8 @@ sudo pacman -S \
     vlc-plugins-all \
     keyd \
     tailscale \
-    jujutsu
+    jujutsu \
+    jq
 
 # Tools to manage fans
 sudo pacman -S \
